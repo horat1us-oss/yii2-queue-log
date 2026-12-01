@@ -1,5 +1,9 @@
 # Yii2 Queue Log Behavior (Advanced)
+[![Latest Stable Version](https://poser.pugx.org/horat1us/yii2-queue-log/version)](https://packagist.org/packages/horat1us/yii2-queue-log)
+[![Total Downloads](https://poser.pugx.org/horat1us/yii2-queue-log/downloads)](https://packagist.org/packages/horat1us/yii2-queue-log)
 [![Test & Lint](https://github.com/horat1us-oss/yii2-queue-log/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/horat1us-oss/yii2-queue-log/actions/workflows/php.yml)
+[![codecov](https://codecov.io/gh/horat1us-oss/yii2-queue-log/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us-oss/yii2-queue-log)
+[![License](https://poser.pugx.org/horat1us/yii2-queue-log/license)](https://packagist.org/packages/horat1us/yii2-queue-log)
 
 Purpose of this package to create replacement for Yii2 built-in
 [LogBehavior](https://github.com/yiisoft/yii2-queue/blob/2.3.0/src/LogBehavior.php).
