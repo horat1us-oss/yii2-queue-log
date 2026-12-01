@@ -34,7 +34,7 @@ class Error extends \Exception implements ProfileInterface
         }
 
         $message = "{$this->name} Error " . get_class($previous) . ": " . $previous->getMessage();
-        parent::__construct($message, (int)$previous->getCode(), $previous);
+        parent::__construct($message, (int) $previous->getCode(), $previous);
     }
 
     public function __toString(): string
@@ -52,7 +52,7 @@ class Error extends \Exception implements ProfileInterface
     {
         if (!$event->error) {
             throw new \InvalidArgumentException(
-                "Unable to create " . static::class . " from successful event " . print_r($event)
+                "Unable to create " . static::class . " from successful event " . print_r($event),
             );
         }
         return new static(compact('event'));
@@ -63,7 +63,7 @@ class Error extends \Exception implements ProfileInterface
         static $keys = ['id', 'name', 'attempt', 'previous',];
         if ($diff = array_diff_key($keys, $config)) {
             throw new \InvalidArgumentException(
-                "Missing config keys: " . implode(", ", $diff)
+                "Missing config keys: " . implode(", ", $diff),
             );
         }
         return new static($config);

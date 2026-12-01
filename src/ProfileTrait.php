@@ -30,7 +30,7 @@ trait ProfileTrait
     {
         if ($type !== ProfileInterface::TYPE_BEGIN && $type !== ProfileInterface::TYPE_DONE) {
             throw new \InvalidArgumentException(
-                "Invalid type given: " . print_r($type)
+                "Invalid type given: " . print_r($type),
             );
         }
         $this->type = $type;

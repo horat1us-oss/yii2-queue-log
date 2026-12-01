@@ -46,7 +46,7 @@ class BehaviorTest extends TestCase
             protected function pushMessage($message, $ttr, $delay, $priority)
             {
                 $this->messages[] = $message;
-                return (string)count($this->messages);
+                return (string) count($this->messages);
             }
 
             public function status($id)
@@ -96,7 +96,7 @@ class BehaviorTest extends TestCase
             $this->assertSame(Log\ExecMessage::class, $category);
             $this->assertSame(
                 ['id' => '1', 'name' => Job::class, 'attempt' => 1, 'pid' => static::PID],
-                array_diff_key($message->jsonSerialize(), ['type' => null])
+                array_diff_key($message->jsonSerialize(), ['type' => null]),
             );
         }
 
@@ -120,7 +120,7 @@ class BehaviorTest extends TestCase
         $this->assertSame(Log\Error::class, $category);
         $this->assertSame(
             Job::class . ' Error RuntimeException: Something went wrong',
-            $error->getMessage()
+            $error->getMessage(),
         );
         $this->assertSame(7, $error->getCode());
         $this->assertInstanceOf(\RuntimeException::class, $error->getPrevious());
@@ -133,9 +133,9 @@ class BehaviorTest extends TestCase
                 'attempt' => 1,
                 'pid' => static::PID,
             ],
-            $error->jsonSerialize()
+            $error->jsonSerialize(),
         );
-        $this->assertStringContainsString('Additional Information:', (string)$error);
+        $this->assertStringContainsString('Additional Information:', (string) $error);
 
         $token = '[1] ' . Job::class . ' (attempt: 1, PID: ' . static::PID . ')';
         $this->assertContains($token, array_column($this->filterLevel(Logger::LEVEL_PROFILE_END), 0));
@@ -143,8 +143,7 @@ class BehaviorTest extends TestCase
 
     public function testWorker(): void
     {
-        $this->queue->work(function (): void {
-        });
+        $this->queue->work(function (): void {});
 
         $pid = getmypid();
         $messages = $this->filterLevel(Logger::LEVEL_INFO);
@@ -157,7 +156,7 @@ class BehaviorTest extends TestCase
         $this->assertSame(['pid' => $pid, 'status' => Log\WorkerMessage::STATUS_UP], $messages[0][0]->jsonSerialize());
         $this->assertSame(
             ['pid' => $pid, 'status' => Log\WorkerMessage::STATUS_DOWN],
-            $messages[1][0]->jsonSerialize()
+            $messages[1][0]->jsonSerialize(),
         );
 
         $this->assertSame(["Worker {$pid}"], array_column($this->filterLevel(Logger::LEVEL_PROFILE_BEGIN), 0));
@@ -169,8 +168,7 @@ class BehaviorTest extends TestCase
     {
         $this->behavior->autoFlush = false;
 
-        $this->queue->work(function (): void {
-        });
+        $this->queue->work(function (): void {});
 
         $this->assertNotEmpty($this->filterLevel(Logger::LEVEL_PROFILE_END));
         $this->assertSame(0, $this->logger->flushed);
@@ -180,7 +178,7 @@ class BehaviorTest extends TestCase
     {
         return array_values(array_filter(
             $this->logger->logged,
-            fn(array $entry): bool => $entry[1] === $level
+            fn(array $entry): bool => $entry[1] === $level,
         ));
     }
 }

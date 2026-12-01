@@ -37,13 +37,13 @@ class Behavior extends base\Behavior
             $logger->log(
                 $message,
                 log\Logger::LEVEL_INFO,
-                get_class($message)
+                get_class($message),
             );
         } catch (Error $error) {
             $logger->log(
                 $error,
                 log\Logger::LEVEL_ERROR,
-                get_class($error)
+                get_class($error),
             );
             $message = $error;
         }
@@ -54,14 +54,14 @@ class Behavior extends base\Behavior
                     $logger->log(
                         $message->getToken(),
                         log\Logger::LEVEL_PROFILE_BEGIN,
-                        get_class($message)
+                        get_class($message),
                     );
                     break;
                 case ProfileInterface::TYPE_DONE:
                     $logger->log(
                         $message->getToken(),
                         log\Logger::LEVEL_PROFILE_END,
-                        get_class($message)
+                        get_class($message),
                     );
                     if ($this->autoFlush) {
                         $logger->flush(true);

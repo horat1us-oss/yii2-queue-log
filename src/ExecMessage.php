@@ -13,8 +13,6 @@ use yii\queue\ExecEvent;
  */
 class ExecMessage implements MessageInterface, ProfileInterface
 {
-    public const ERROR_INVALID_EVENT_NAME = 11;
-
     use ProfileTrait, ExecTrait {
         ProfileTrait::jsonSerialize insteadof ExecTrait;
 
@@ -22,6 +20,7 @@ class ExecMessage implements MessageInterface, ProfileInterface
         ExecTrait::jsonSerialize as private jsonSerializeExec;
         ExecTrait::setExecEvent as private baseSetExecEvent;
     }
+    public const ERROR_INVALID_EVENT_NAME = 11;
 
     /**
      * @param ExecEvent $event
@@ -42,7 +41,7 @@ class ExecMessage implements MessageInterface, ProfileInterface
             default:
                 throw new \DomainException(
                     "Unsupported event name {$event->name}.",
-                    static::ERROR_INVALID_EVENT_NAME
+                    static::ERROR_INVALID_EVENT_NAME,
                 );
         }
     }
@@ -77,7 +76,7 @@ class ExecMessage implements MessageInterface, ProfileInterface
         static $keys = ['id', 'name', 'attempt', 'type',];
         if ($diff = array_diff_key($keys, $config)) {
             throw new \InvalidArgumentException(
-                "Missing config keys: " . implode(", ", $diff)
+                "Missing config keys: " . implode(", ", $diff),
             );
         }
         return new static($config);
