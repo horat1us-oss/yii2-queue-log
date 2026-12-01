@@ -68,14 +68,14 @@ class WorkerMessage implements MessageInterface, ProfileInterface
             default:
                 throw new \DomainException(
                     "Unsupported event name {$event->name}.",
-                    static::ERROR_INVALID_EVENT_NAME
+                    static::ERROR_INVALID_EVENT_NAME,
                 );
         }
 
         if (is_null($pid = $event->sender->workerPid)) {
             throw new \DomainException(
                 "Worker PID have to be defined.",
-                static::ERROR_MISSING_WORKER_PID
+                static::ERROR_MISSING_WORKER_PID,
             );
         }
 
